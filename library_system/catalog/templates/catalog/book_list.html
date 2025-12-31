@@ -1,0 +1,33 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+<h1>Book List</h1>
+
+{% if book_list %}
+<div class="card">
+    <ul class="list-group" style="list-style: none; padding: 0;">
+        {% for book in book_list %}
+        <li style="border-bottom: 1px solid #eee; padding: 1rem 0;">
+            <a href="{{ book.get_absolute_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong style="color: var(--primary-color); font-size: 1.1em;">{{ book.title }}</strong>
+                        <span style="color: #7f8c8d;">by {{ book.author }}</span>
+                    </div>
+                    {% if book.pdf %}
+                    <object data="{{ book.pdf.url }}" type="application/pdf" width="0" height="0"
+                        style="display: none;"></object>
+                    <span
+                        style="background: var(--accent-color); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">PDF
+                        Available</span>
+                    {% endif %}
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
+<p style="text-align: center; color: var(--secondary-color); margin-top: 2rem;">There are no books in the library.</p>
+{% endif %}
+{% endblock %}

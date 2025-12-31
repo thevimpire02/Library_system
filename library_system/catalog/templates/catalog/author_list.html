@@ -1,0 +1,25 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+<h1>Author List</h1>
+
+{% if author_list %}
+<div class="card">
+    <ul style="list-style: none; padding: 0;">
+        {% for author in author_list %}
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+            <a href="{{ author.get_absolute_url }}"
+                style="text-decoration: none; font-weight: 500; color: var(--primary-color);">
+                {{ author }}
+            </a>
+            <span class="text-muted" style="font-size: 0.9em;">
+                ({{ author.date_of_birth|default:"-" }} - {{ author.date_of_death|default:"-" }})
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
+<p>There are no authors in the library.</p>
+{% endif %}
+{% endblock %}
